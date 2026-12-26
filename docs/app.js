@@ -51,4 +51,4 @@ document.querySelector('#searchForm').onsubmit=e=>{e.preventDefault();location.h
 document.querySelector('#copyCoupon').onclick=async()=>{try{await navigator.clipboard.writeText('SKYNVO5');toast('Sample offer copied')}catch{toast('Sample discount only')}};
 window.addEventListener('hashchange',()=>route());save();route();
 
-document.addEventListener('click',e=>{let p=e.target.closest('a[href=\
+document.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.getAttribute('href')==='#prototype'){e.preventDefault();toast('Development prototype — external action disabled.')}},true);
